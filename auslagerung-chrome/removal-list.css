@@ -1,0 +1,26 @@
+#alltabs-button,
+#customizableui-special-spring3,
+.tab-close-button,
+.close-icon,
+#new-tab-button,
+#tabbrowser-arrowscrollbox-periphery,
+.titlebar-buttonbox-container,
+/*titlebar-button titlebar-close*/
+#sidebar-button,
+#back-button,
+#forward-button,
+#stop-reload-button,
+#customizableui-special-spring1,
+#page-action-buttons,
+#customizableui-special-spring2,
+#fxa-toolbar-menu-button,
+#PersonalToolbar,
+#PanelUI-button,
+.searchmode-switcher,
+.actions-list,
+#sidebar-tools-and-extensions-splitter,
+#vertical-spacer
+/*.chromeclass-toolbar-additional*/
+{
+  display: none !important;
+

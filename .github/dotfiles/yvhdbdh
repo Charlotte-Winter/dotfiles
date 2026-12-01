@@ -1,0 +1,144 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public class PlayerStats : MonoBehaviour
+{
+    [Header("Health Settings")]
+    public float maxHealth = 100f;
+    private float currentHealth;
+
+    [Header("Shield Settings")]
+    public float maxShield = 100f;
+    private float currentShield;
+    public float shieldRegenDelay = 5f; 
+    public float shieldRegenRate = 25f; 
+    private float timeSinceLastShieldDamage = 0f;
+
+    [Header("Regeneration Settings (Health)")]
+    public float regenDelay = 4f; 
+    public float regenRate = 25f; 
+    private float timeSinceLastDamage = 0f;
+
+    private ProgressBar health_bar;
+    private VisualElement progressElement;
+
+    void Start()
+    {
+        currentHealth = maxHealth;
+        currentShield = maxShield;
+        InitializeHealthBar();
+    }
+
+    bool InitializeHealthBar()
+    {
+        if (health_bar != null) return true;
+
+        var uiDocument = GetComponentInChildren<UIDocument>();
+        if (uiDocument != null && uiDocument.rootVisualElement != null)
+        {
+            health_bar = uiDocument.rootVisualElement.Q<ProgressBar>("health");
+            
+            if (health_bar != null)
+            {
+                progressElement = health_bar.Q(className: "unity-progress-bar__progress");
+                UpdateUI();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void Update()
+    {
+        if (!InitializeHealthBar()) return;
+
+        // Test per F-Taste (macht 20 Schaden)
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            Debug.Log("F gedrückt! Schaden erhalten.");
+            TakeDamage(20);
+        }
+
+        timeSinceLastDamage += Time.deltaTime;
+        timeSinceLastShieldDamage += Time.deltaTime;
+
+        // Schild-Regeneration (erholt sich zuerst)
+        if (currentShield < maxShield)
+        {
+            if (timeSinceLastShieldDamage >= shieldRegenDelay)
+            {
+                currentShield += shieldRegenRate * Time.deltaTime;
+                currentShield = Mathf.Clamp(currentShield, 0, maxShield);
+                UpdateUI();
+            }
+        }
+        // Lebens-Regeneration (nur wenn Schild komplett voll ist)
+        else if (currentHealth < maxHealth)
+        {
+            if (timeSinceLastDamage >= regenDelay)
+            {
+                currentHealth += regenRate * Time.deltaTime;
+                currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+                UpdateUI();
+            }
+        }
+    }
+
+    public void TakeDamage(float damage)
+    {
+        timeSinceLastDamage = 0f;
+        timeSinceLastShieldDamage = 0f; 
+
+        // Schaden zieht zuerst das Schild ab
+        if (currentShield > 0)
+        {
+            currentShield -= damage;
+            
+            // Wenn das Schild durch den Schaden unter 0 fällt, geht der Restschaden aufs Leben
+            if (currentShield < 0)
+            {
+                float leftoverDamage = -currentShield;
+                currentShield = 0;
+                currentHealth -= leftoverDamage;
+            }
+        }
+        else
+        {
+            // Kein Schild mehr da -> direkt Leben abziehen
+            currentHealth -= damage;
+        }
+
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        currentShield = Mathf.Clamp(currentShield, 0, maxShield);
+
+        UpdateUI();
+    }
+
+    void UpdateUI()
+    {
+        if (health_bar == null) return;
+
+        // Solange Schild da ist, zeigt der Balken das Schild an
+        if (currentShield > 0)
+        {
+            health_bar.highValue = maxShield;
+            health_bar.value = currentShield;
+
+            if (progressElement != null)
+            {
+                progressElement.style.backgroundColor = new StyleColor(Color.cyan); // Blau/Hellblau für Schild
+            }
+        }
+        // Wenn das Schild leer ist, schaltet der Balken auf Leben um
+        else
+        {
+            health_bar.highValue = maxHealth;
+            health_bar.value = currentHealth;
+
+            if (progressElement != null)
+            {
+                progressElement.style.backgroundColor = new StyleColor(Color.red); // Rot für Leben
+            }
+        }
+    }
+}

@@ -1,0 +1,120 @@
+/* list of removed elements */
+@import url("auslagerung-chrome/removal-list.css");
+
+/* eigene anpassung abseits von firefox */
+@import url("auslagerung-chrome/extras.css");
+
+/* christmas lights */
+/*@import url("userChrome-outsourcing/christmas-lights.css");*/
+
+/* definieren von custom fonts */
+/* font ordner: fonts/FONT-NAME/font dateien */
+@font-face {
+  font-family: "jetbrainsmono";
+  src: url("fonts/jetbrainsmono-nf/JetBrainsMonoNerdFont-Regular.ttf");
+}
+
+/* anordnung von TabsToolbar, nav-bar, PersonalToolbar */
+#TabsToolbar {
+  order: 1 !important;
+}
+
+#nav-bar {
+  order: 2 !important;
+}
+
+#PersonalToolbar {
+  order: 3 !important;
+}
+
+/* allgemeine global styles */
+*
+{
+  border-radius: 0 !important;
+}
+
+/* urlbar customizations */
+#urlbar {
+  background: #ffffff !important;
+}
+
+/* sidebar customizations */
+#sidebar-container {
+  background: #ffffff !important;
+  max-width: 20% !important;
+  min-width: 50px !important;
+  /*min-width: 2.70% !important;*/
+  border-right: 0px solid rgba(0, 0, 0, 1) !important;
+}
+
+#sidebar-container:hover {
+  border-right: 1px solid rgba(0, 0, 0, .2) !important;
+  border-top-right-radius: 7px !important;
+}
+
+/* tab style  */
+.tabbrowser-tab {
+  justify-self: center !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  border-radius: 7px !important;
+  width: auto !important;
+  border: 1.5px solid rgba(0, 0, 0, .5) !important; /* #fda6c6 !important;
+  /*background: linear-gradient(
+    to bottom,
+    #d27deb 0%,
+    #f9d8ff 10%,
+    #f3b9ff 30%,
+    #c362dd 100%
+  ) !important;*/
+  /*border-top: 1px solid #d27deb !important;
+  border-bottom: 1px solid #9c35b8 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;*/
+}
+
+.tabbrowser-tab[selected] .tab-label {
+  /*font-family: "jetbrainsmono";*/
+  /*font-family: Tahoma, "Segoe UI", Geneva, sans-serif !important;*/
+  font-size: 15px !important;
+  /*font-weight: bold !important;*/
+  color: #000000 !important;
+  /*text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.7) !important;*/
+  /*-webkit-font-smoothing: subpixel-antialiased !important;*/
+  letter-spacing: 0px !important;
+}
+
+.tabbrowser-tab[selected] .tab-stack {
+  border: 0px !important;
+}
+
+.tabbrowser-tab:not([selected]) .tab-background {
+  border-radius: 7px !important;
+  width: auto !important;
+  border: 1.5px solid rgba(0, 0, 0, .2) !important; /* #a6d4fd !important;
+  /*background: linear-gradient(
+    to bottom,
+    #5ca0f2 0%,
+    #dbebff 10%,
+    #b5d5ff 30%,
+    #3474d4 100%
+  ) !important;*/
+  /*border-top: 1px solid #7cb2f8 !important;
+  border-bottom: 1px solid #1c4e96 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;*/
+}
+
+.tabbrowser-tab:not([selected]) .tab-label {
+  /*font-family: "jetbrainsmono";*/
+  /*font-family: Tahoma, "Segoe UI", Geneva, sans-serif !important;*/
+  font-size: 15px !important;
+  /*font-weight: normal !important;*/
+  color: #000000 !important;
+  /*text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.7) !important;*/
+  /*-webkit-font-smoothing: subpixel-antialiased !important;*/
+  letter-spacing: 0px !important;
+}
+
+.tabbrowser-tab:not([selected]) .tab-stack {
+  border: 0px !important;
+}

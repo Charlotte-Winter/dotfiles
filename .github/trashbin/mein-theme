@@ -1,0 +1,20 @@
+local M = {}
+
+function M.reload(theme_name)
+  theme_name = theme_name or "mein-theme"
+
+  for name, _ in pairs(package.loaded) do
+    if name == theme_name or name:match("^" .. theme_name:gsub("%-", "%%-") .. "%.") then
+      package.loaded[name] = nil
+    end
+  end
+
+  vim.cmd.colorscheme(theme_name)
+  vim.notify("Reloaded colorscheme: " .. theme_name, vim.log.levels.INFO)
+end
+
+vim.keymap.set("n", "<leader>tr", function()
+  M.reload("mein-theme")
+end, { desc = "Reload custom colorscheme" })
+
+return M

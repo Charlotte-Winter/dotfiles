@@ -1,0 +1,35 @@
+//
+try {
+  Services.obs.addObserver(function(win, topic) {
+    if (topic === "domwindowopened") {
+      win.addEventListener("DOMContentLoaded", function() {
+        if (win.document.documentElement.getAttribute("windowtype") === "navigator:browser") {
+          
+          // 1. Windows-Benutzernamen an die Adressleiste übergeben
+          let username = Services.env.get("USERNAME") || "user";
+          let identityBox = win.document.getElementById("identity-box");
+          if (identityBox) {
+            identityBox.setAttribute("data-username", username);
+          }
+
+          // 2. Live-Uhr in die TabsToolbar einfügen
+          let tabsBar = win.document.getElementById("nav-bar");
+          if (tabsBar && !win.document.getElementById("time_label")) {
+            let clock = win.document.createElement("div");
+            clock.id = "time_label";
+            
+            let updateClock = function() {
+              let now = new Date();
+              clock.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }); 
+	      //, second: '2-digit' });
+            };
+            
+            updateClock();
+            win.setInterval(updateClock, 1000);
+            tabsBar.appendChild(clock);
+          }
+        }
+      }, { once: true });
+    }
+  }, "domwindowopened", false);
+} catch(e) {}

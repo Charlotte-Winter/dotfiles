@@ -1,0 +1,92 @@
+Model: VG27AQ
+MCCS version: 2.2
+Commands:
+   Op Code: 01 (VCP Request)
+   Op Code: 02 (VCP Response)
+   Op Code: 03 (VCP Set)
+   Op Code: 07 (Timing Request)
+   Op Code: 0C (Save Settings)
+   Op Code: 4E (Unrecognized operation code)
+   Op Code: F3 (Capabilities Request)
+   Op Code: E3 (Capabilities Reply)
+VCP Features:
+   Feature: 02 (New control value)
+   Feature: 04 (Restore factory defaults)
+   Feature: 05 (Restore factory brightness/contrast defaults)
+   Feature: 08 (Restore color defaults)
+   Feature: 10 (Brightness)
+   Feature: 12 (Contrast)
+   Feature: 14 (Select color preset)
+      Values:
+         05: 6500 K
+         06: 7500 K
+         08: 9300 K
+         0b: User 1
+   Feature: 16 (Video gain: Red)
+   Feature: 18 (Video gain: Green)
+   Feature: 1A (Video gain: Blue)
+   Feature: 52 (Active control)
+   Feature: 60 (Input Source)
+      Values:
+         11: HDMI-1
+         12: HDMI-2
+         0f: DisplayPort-1
+   Feature: 62 (Audio speaker volume)
+   Feature: 87 (Sharpness)
+   Feature: 8A (Color Saturation)
+   Feature: 8D (Audio Mute)
+      Values: 01 02 (interpretation unavailable)
+   Feature: AC (Horizontal frequency)
+   Feature: AE (Vertical frequency)
+   Feature: B6 (Display technology type)
+   Feature: C0 (Display usage time)
+   Feature: C6 (Application enable key)
+   Feature: C8 (Display controller type)
+   Feature: C9 (Display firmware level)
+   Feature: CC (OSD Language)
+      Values:
+         01: Chinese (traditional, Hantai)
+         02: English
+         03: French
+         04: German
+         05: Italian
+         06: Japanese
+         07: Korean
+         08: Portuguese (Portugal)
+         09: Russian
+         0a: Spanish
+         0c: Turkish
+         0d: Chinese (simplified / Kantai)
+         11: Croatian
+         12: Czech
+         14: Dutch
+         1a: Hungarian
+         1e: Polish
+         1f: Romanian 
+         30: Unrecognized value
+         23: Thai
+         31: Unrecognized value
+   Feature: D6 (Power mode)
+      Values:
+         01: DPM: On,  DPMS: Off
+         04: DPM: Off, DPMS: Off
+         05: Write only value to turn off display
+   Feature: DF (VCP Version)
+   Feature: E2 (Manufacturer specific feature)
+      Values: 00 01 02 03 04 05 (interpretation unavailable)
+   Feature: E4 (Manufacturer specific feature)
+      Values: 00 01 (interpretation unavailable)
+   Feature: E6 (Manufacturer specific feature)
+      Values: 00 01 (interpretation unavailable)
+   Feature: E7 (Manufacturer specific feature)
+      Values: 00 01 (interpretation unavailable)
+   Feature: E9 (Manufacturer specific feature)
+      Values: 00 01 (interpretation unavailable)
+   Feature: EA (Manufacturer specific feature)
+      Values: 00 01 (interpretation unavailable)
+   Feature: EB (Manufacturer specific feature)
+      Values: 00 01 (interpretation unavailable)
+   Feature: EF (Manufacturer specific feature)
+      Values: 00 01 02 03 (interpretation unavailable)
+   Feature: F0 (Manufacturer specific feature)
+      Values: 00 01 02 03 04 (interpretation unavailable)

@@ -1,0 +1,91 @@
+mein-theme:
+total 8
+drwxr-xr-x 2 charlotte charlotte 4096 Nov 28 06:25 colors
+drwxr-xr-x 3 charlotte charlotte 4096 Nov 28 06:40 lua
+
+mein-theme/colors:
+total 4
+-rw-r--r-- 1 charlotte charlotte 30 Nov 28 06:25 mein-theme.lua
+
+mein-theme/lua:
+total 4
+drwxr-xr-x 3 charlotte charlotte 4096 Nov 28 06:40 mein-theme
+
+mein-theme/lua/mein-theme:
+total 48
+-rw-r--r-- 1 charlotte charlotte 9030 Nov 28 06:29 colors.lua
+-rw-r--r-- 1 charlotte charlotte 3181 Nov 28 06:23 config.lua
+drwxr-xr-x 2 charlotte charlotte 4096 Nov 28 06:41 groups
+-rw-r--r-- 1 charlotte charlotte 1704 Nov 28 06:23 hsl.lua
+-rw-r--r-- 1 charlotte charlotte 8716 Nov 28 06:23 hsluv.lua
+-rw-r--r-- 1 charlotte charlotte  614 Nov 28 06:27 init.lua
+-rw-r--r-- 1 charlotte charlotte 1411 Nov 28 06:28 theme.lua
+-rw-r--r-- 1 charlotte charlotte 1871 Nov 28 06:40 util.lua
+
+mein-theme/lua/mein-theme/groups:
+total 276
+-rw-r--r-- 1 charlotte charlotte   285 Nov 28 06:23 alpha.lua
+-rw-r--r-- 1 charlotte charlotte  2482 Nov 28 06:23 barbar.lua
+-rw-r--r-- 1 charlotte charlotte  3023 Nov 28 06:23 blink.lua
+-rw-r--r-- 1 charlotte charlotte   197 Nov 28 06:23 bufferline.lua
+-rw-r--r-- 1 charlotte charlotte  2181 Nov 28 06:23 cmp.lua
+-rw-r--r-- 1 charlotte charlotte   418 Nov 28 06:23 dashboard.lua
+-rw-r--r-- 1 charlotte charlotte 11022 Nov 28 06:23 editor.lua
+-rw-r--r-- 1 charlotte charlotte   125 Nov 28 06:23 fern.lua
+-rw-r--r-- 1 charlotte charlotte   187 Nov 28 06:23 flash.lua
+-rw-r--r-- 1 charlotte charlotte   581 Nov 28 06:23 fzf.lua
+-rw-r--r-- 1 charlotte charlotte   491 Nov 28 06:23 gitgutter.lua
+-rw-r--r-- 1 charlotte charlotte   323 Nov 28 06:23 gitsigns.lua
+-rw-r--r-- 1 charlotte charlotte   348 Nov 28 06:23 glyph-palette.lua
+-rw-r--r-- 1 charlotte charlotte   275 Nov 28 06:23 hop.lua
+-rw-r--r-- 1 charlotte charlotte   334 Nov 28 06:23 illuminate.lua
+-rw-r--r-- 1 charlotte charlotte   204 Nov 28 06:23 incline.lua
+-rw-r--r-- 1 charlotte charlotte   300 Nov 28 06:23 indent-blankline.lua
+-rw-r--r-- 1 charlotte charlotte  4502 Nov 28 06:41 init.lua
+-rw-r--r-- 1 charlotte charlotte   201 Nov 28 06:23 lazy.lua
+-rw-r--r-- 1 charlotte charlotte   246 Nov 28 06:23 leap.lua
+-rw-r--r-- 1 charlotte charlotte  1064 Nov 28 06:23 lightspeed.lua
+-rw-r--r-- 1 charlotte charlotte  1016 Nov 28 06:23 lspsaga.lua
+-rw-r--r-- 1 charlotte charlotte   198 Nov 28 06:23 mini_animate.lua
+-rw-r--r-- 1 charlotte charlotte   474 Nov 28 06:23 mini_clue.lua
+-rw-r--r-- 1 charlotte charlotte   154 Nov 28 06:23 mini_completion.lua
+-rw-r--r-- 1 charlotte charlotte   187 Nov 28 06:23 mini_cursorword.lua
+-rw-r--r-- 1 charlotte charlotte   506 Nov 28 06:23 mini_deps.lua
+-rw-r--r-- 1 charlotte charlotte   552 Nov 28 06:23 mini_diff.lua
+-rw-r--r-- 1 charlotte charlotte   473 Nov 28 06:23 mini_files.lua
+-rw-r--r-- 1 charlotte charlotte   359 Nov 28 06:23 mini_hipatterns.lua
+-rw-r--r-- 1 charlotte charlotte   448 Nov 28 06:23 mini_icons.lua
+-rw-r--r-- 1 charlotte charlotte   227 Nov 28 06:23 mini_indentscope.lua
+-rw-r--r-- 1 charlotte charlotte   438 Nov 28 06:23 mini_jump.lua
+-rw-r--r-- 1 charlotte charlotte   235 Nov 28 06:23 mini_map.lua
+-rw-r--r-- 1 charlotte charlotte   200 Nov 28 06:23 mini_notify.lua
+-rw-r--r-- 1 charlotte charlotte   132 Nov 28 06:23 mini_operators.lua
+-rw-r--r-- 1 charlotte charlotte   681 Nov 28 06:23 mini_pick.lua
+-rw-r--r-- 1 charlotte charlotte   596 Nov 28 06:23 mini_starter.lua
+-rw-r--r-- 1 charlotte charlotte  1032 Nov 28 06:23 mini_statusline.lua
+-rw-r--r-- 1 charlotte charlotte   140 Nov 28 06:23 mini_surround.lua
+-rw-r--r-- 1 charlotte charlotte   657 Nov 28 06:23 mini_tabline.lua
+-rw-r--r-- 1 charlotte charlotte   233 Nov 28 06:23 mini_test.lua
+-rw-r--r-- 1 charlotte charlotte   124 Nov 28 06:23 mini_trailspace.lua
+-rw-r--r-- 1 charlotte charlotte  2117 Nov 28 06:23 navic.lua
+-rw-r--r-- 1 charlotte charlotte   452 Nov 28 06:23 neo-tree.lua
+-rw-r--r-- 1 charlotte charlotte   537 Nov 28 06:23 neogit.lua
+-rw-r--r-- 1 charlotte charlotte   871 Nov 28 06:23 neotest.lua
+-rw-r--r-- 1 charlotte charlotte   156 Nov 28 06:23 noice.lua
+-rw-r--r-- 1 charlotte charlotte  1462 Nov 28 06:23 notify.lua
+-rw-r--r-- 1 charlotte charlotte   900 Nov 28 06:23 nvim-tree.lua
+-rw-r--r-- 1 charlotte charlotte   360 Nov 28 06:23 nvim-ts-rainbow.lua
+-rw-r--r-- 1 charlotte charlotte   369 Nov 28 06:23 nvim-ts-rainbow2.lua
+-rw-r--r-- 1 charlotte charlotte   415 Nov 28 06:23 rainbow-delimiters.lua
+-rw-r--r-- 1 charlotte charlotte   925 Nov 28 06:23 scrollbar.lua
+-rw-r--r-- 1 charlotte charlotte  2923 Nov 28 06:23 semantic_tokens.lua
+-rw-r--r-- 1 charlotte charlotte   908 Nov 28 06:23 snacks.lua
+-rw-r--r-- 1 charlotte charlotte   181 Nov 28 06:23 sneak.lua
+-rw-r--r-- 1 charlotte charlotte  3246 Nov 28 06:23 syntax.lua
+-rw-r--r-- 1 charlotte charlotte   196 Nov 28 06:23 telescope.lua
+-rw-r--r-- 1 charlotte charlotte   133 Nov 28 06:23 treesitter-context.lua
+-rw-r--r-- 1 charlotte charlotte  7081 Nov 28 06:23 treesitter.lua
+-rw-r--r-- 1 charlotte charlotte   206 Nov 28 06:23 trouble.lua
+-rw-r--r-- 1 charlotte charlotte   186 Nov 28 06:23 ts-node-action.lua
+-rw-r--r-- 1 charlotte charlotte   362 Nov 28 06:23 which-key.lua
+-rw-r--r-- 1 charlotte charlotte   149 Nov 28 06:23 yanky.lua
