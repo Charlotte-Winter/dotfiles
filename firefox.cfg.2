@@ -1,0 +1,54 @@
+//
+try {
+  const { interfaces: Ci, utils: Cu } = Components;
+
+  // Einmalig vorberechnen statt bei jedem Fenster
+  const username = Services.env.get("USERNAME") || Services.env.get("USER") || "user";
+
+  const timeFormat = new Intl.DateTimeFormat([], {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23", // verhindert "24:00" um Mitternacht
+  });
+
+  function setupClock(win, parent) {
+    if (!parent || win.document.getElementById("time_label")) return;
+
+    const clock = win.document.createElement("div");
+    clock.id = "time_label";
+    parent.appendChild(clock);
+
+    // Nur einmal pro Minute aktualisieren, exakt zum Minutenwechsel
+    const tick = () => {
+      clock.textContent = timeFormat.format(new Date());
+      win.setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+    };
+    tick();
+  }
+
+  function setupWindow(win) {
+    const doc = win.document;
+    if (doc.documentElement.getAttribute("windowtype") !== "navigator:browser") return;
+
+    // 1. Windows-Benutzername an die Adressleiste übergeben
+    doc.getElementById("identity-box")?.setAttribute("data-username", username);
+
+    // 2. Live-Uhr in die Navigationsleiste einfügen
+    setupClock(win, doc.getElementById("nav-bar"));
+  }
+
+  Services.obs.addObserver({
+    observe(win, topic) {
+      if (topic !== "domwindowopened") return;
+      win.addEventListener("DOMContentLoaded", () => {
+        try {
+          setupWindow(win);
+        } catch (e) {
+          Cu.reportError(e);
+        }
+      }, { once: true });
+    },
+  }, "domwindowopened");
+} catch (e) {
+  Components.utils.reportError(e);
+}
